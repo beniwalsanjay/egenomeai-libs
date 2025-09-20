@@ -1,0 +1,76 @@
+{
+  "name": "@egenomeai-libs/kafka",
+  "version": "1.0.0",
+  "description": "Enterprise-level Kafka producer with Schema Registry integration, Snappy compression, and delivery acknowledgment for eGenome applications",
+  "license": "MIT",
+  "author": "eGenome Team",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsup src/index.ts --dts --format esm,cjs --sourcemap",
+    "dev": "tsup src/index.ts --dts --format esm,cjs --sourcemap --watch",
+    "lint": "cd ../.. && eslint packages/kafka/src --ext .ts",
+    "lint:fix": "cd ../.. && eslint packages/kafka/src --ext .ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "peerDependencies": {
+    "kafkajs": "^2.2.0",
+    "@kafkajs/confluent-schema-registry": "^3.3.0"
+  },
+  "dependencies": {
+    "inversify": "^6.0.2",
+    "reflect-metadata": "^0.2.2",
+    "snappyjs": "^0.7.0"
+  },
+  "optionalDependencies": {
+    "kafkajs": "^2.2.0",
+    "@kafkajs/confluent-schema-registry": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "tsup": "^8.0.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "kafka",
+    "kafkajs",
+    "schema-registry",
+    "avro",
+    "snappy",
+    "enterprise",
+    "typescript",
+    "egenome"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egenome/egenomeai-libs.git",
+    "directory": "packages/kafka"
+  },
+  "bugs": {
+    "url": "https://github.com/egenome/egenomeai-libs/issues"
+  },
+  "homepage": "https://github.com/egenome/egenomeai-libs/tree/main/packages/kafka#readme"
+}

@@ -1,0 +1,81 @@
+{
+  "type": "record",
+  "name": "ProductEvent",
+  "namespace": "com.egenome.events.product",
+  "doc": "Schema for product-related events",
+  "fields": [
+    {
+      "name": "productId",
+      "type": "string",
+      "doc": "Unique identifier for the product"
+    },
+    {
+      "name": "eventType",
+      "type": {
+        "type": "enum",
+        "name": "ProductEventType",
+        "symbols": ["PRODUCT_CREATED", "PRODUCT_UPDATED", "PRODUCT_DELETED", "INVENTORY_UPDATED", "PRICE_CHANGED"]
+      },
+      "doc": "Type of product event"
+    },
+    {
+      "name": "timestamp",
+      "type": "long",
+      "logicalType": "timestamp-millis",
+      "doc": "Event timestamp in milliseconds"
+    },
+    {
+      "name": "name",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Product name"
+    },
+    {
+      "name": "category",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Product category"
+    },
+    {
+      "name": "price",
+      "type": ["null", "double"],
+      "default": null,
+      "doc": "Product price"
+    },
+    {
+      "name": "currency",
+      "type": "string",
+      "default": "USD",
+      "doc": "Currency code"
+    },
+    {
+      "name": "inventory",
+      "type": ["null", {
+        "type": "record",
+        "name": "Inventory",
+        "fields": [
+          {"name": "quantity", "type": "int"},
+          {"name": "reserved", "type": "int", "default": 0},
+          {"name": "warehouse", "type": "string"}
+        ]
+      }],
+      "default": null,
+      "doc": "Inventory information"
+    },
+    {
+      "name": "attributes",
+      "type": {
+        "type": "map",
+        "values": "string"
+      },
+      "default": {},
+      "doc": "Additional product attributes"
+    },
+    {
+      "name": "version",
+      "type": "string",
+      "default": "1.0",
+      "doc": "Schema version"
+    }
+  ]
+}

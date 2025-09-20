@@ -1,0 +1,58 @@
+# Build outputs
+dist/
+build/
+lib/
+coverage/
+.nyc_output/
+
+# Dependencies
+node_modules/
+
+# Generated files
+*.d.ts
+*.tsbuildinfo
+
+# Lock files
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Large data files
+*.json.gz
+*.csv
+*.xml
+
+# Binary files
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.pdf
+*.zip
+*.tar.gz
+
+# Templates that should preserve formatting
+templates/
+.template/
+
+# Cache directories
+.cache/
+.parcel-cache/
+.next/
+
+# Documentation that should preserve specific formatting
+CHANGELOG.md
+CHANGELOG.rst
+
+# Markdown files that need specific formatting preserved
+docs/api/
+**/api-docs/

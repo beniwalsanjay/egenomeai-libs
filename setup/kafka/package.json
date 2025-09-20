@@ -1,0 +1,29 @@
+{
+  "name": "egenomeai-libs-kafka-examples",
+  "version": "1.0.0",
+  "description": "Running examples for @egenomeai-libs/kafka with Schema Registry integration",
+  "type": "module",
+  "scripts": {
+    "setup-schemas": "node examples/01-schema-setup.js",
+    "producer-single": "node examples/02-producer-single.js",
+    "producer-batch": "node examples/03-producer-batch.js",
+    "consumer": "node examples/04-consumer.js",
+    "security-demo": "node examples/06-producer-security.js",
+    "demo": "node examples/05-comprehensive-demo.js",
+    "demo:full": "npm run setup-schemas && sleep 2 && npm run producer-batch && sleep 1 && npm run consumer",
+    "demo:security": "npm run security-demo"
+  },
+  "dependencies": {
+    "@egenomeai-libs/kafka": "file:../packages/kafka",
+    "@egenomeai-libs/logger": "file:../packages/logger",
+    "kafkajs": "^2.2.0",
+    "@kafkajs/confluent-schema-registry": "^3.3.0",
+    "snappyjs": "^0.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

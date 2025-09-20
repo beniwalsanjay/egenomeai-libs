@@ -1,0 +1,28 @@
+{
+  "name": "egenomeai-libs-logger-examples",
+  "version": "1.0.0",
+  "description": "Running examples for @egenomeai-libs/logger with enterprise logging patterns",
+  "type": "module",
+  "scripts": {
+    "basic-logging": "node examples/01-basic-logging.js",
+    "transport-configurations": "node examples/02-transport-configurations.js",
+    "error-handling": "node examples/03-error-handling.js",
+    "correlation-tracing": "node examples/04-correlation-tracing.js",
+    "performance-monitoring": "node examples/05-performance-monitoring.js",
+    "dependency-injection": "node examples/06-dependency-injection.js",
+    "demo": "node examples/07-comprehensive-demo.js",
+    "demo:full": "npm run basic-logging && sleep 2 && npm run transport-configurations && sleep 1 && npm run error-handling && sleep 1 && npm run correlation-tracing && sleep 1 && npm run performance-monitoring && sleep 1 && npm run dependency-injection"
+  },
+  "dependencies": {
+    "@egenomeai-libs/logger": "file:../../packages/logger",
+    "winston": "^3.11.0",
+    "inversify": "^6.0.2",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "name": "egenomeai-libs",
+  "version": "1.0.0",
+  "description": "Enterprise-level TypeScript libraries collection for eGenome applications - providing robust solutions for logging, caching, database management, Kafka message streaming, and AWS services integration.",
+  "license": "MIT",
+  "author": "eGenome Team",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./logger": {
+      "types": "./packages/logger/dist/index.d.ts",
+      "import": "./packages/logger/dist/index.js",
+      "require": "./packages/logger/dist/index.cjs"
+    },
+    "./cache": {
+      "types": "./packages/cache/dist/index.d.ts",
+      "import": "./packages/cache/dist/index.js",
+      "require": "./packages/cache/dist/index.cjs"
+    },
+    "./database": {
+      "types": "./packages/database/dist/index.d.ts",
+      "import": "./packages/database/dist/index.js",
+      "require": "./packages/database/dist/index.cjs"
+    },
+    "./kafka": {
+      "types": "./packages/kafka/dist/index.d.ts",
+      "import": "./packages/kafka/dist/index.js",
+      "require": "./packages/kafka/dist/index.cjs"
+    },
+    "./aws": {
+      "types": "./packages/aws/dist/index.d.ts",
+      "import": "./packages/aws/dist/index.js",
+      "require": "./packages/aws/dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "packages/*/dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces && npm run build:main",
+    "build:main": "tsup src/index.ts --dts --format esm,cjs --sourcemap --clean",
+    "build:packages": "npm run build --workspaces",
+    "build:all": "npm run build:packages && npm run build:main",
+    "build:logger": "npm run build --workspace=packages/logger",
+    "build:cache": "npm run build --workspace=packages/cache",
+    "build:database": "npm run build --workspace=packages/database",
+    "build:kafka": "npm run build --workspace=packages/kafka",
+    "build:aws": "npm run build --workspace=packages/aws",
+    "dev": "npm run dev --workspaces",
+    "dev:main": "tsup src/index.ts --dts --format esm,cjs --sourcemap --watch",
+    "test": "npm run test --workspaces && npm run test:integration",
+    "test:all": "npm run test --workspaces && npm run test:integration",
+    "test:integration": "vitest run tests/",
+    "test:packages": "npm run test --workspaces",
+    "test:logger": "npm run test --workspace=packages/logger",
+    "test:cache": "npm run test --workspace=packages/cache",
+    "test:database": "npm run test --workspace=packages/database",
+    "test:kafka": "npm run test --workspace=packages/kafka",
+    "test:aws": "npm run test --workspace=packages/aws",
+    "lint": "npm run lint --workspaces && eslint src --ext .ts,.js",
+    "lint:fix": "npm run lint:fix --workspaces && eslint src --ext .ts,.js --fix",
+    "format": "prettier --write \"**/*.{ts,js,json,md,yml,yaml}\"",
+    "format:check": "prettier --check \"**/*.{ts,js,json,md,yml,yaml}\"",
+    "lint:all": "eslint . --ext .ts,.js --ignore-path .eslintignore",
+    "lint:fix:all": "eslint . --ext .ts,.js --ignore-path .eslintignore --fix",
+    "code-quality": "npm run lint:all && npm run format:check",
+    "code-quality:fix": "npm run lint:fix:all && npm run format",
+    "clean": "npm run clean --workspaces && rm -rf dist",
+    "publish": "node scripts/publish.cjs",
+    "publish:dry-run": "node scripts/publish.cjs --dry-run",
+    "publish:individual": "node scripts/publish.cjs --skip-individual",
+    "publish:main-only": "node scripts/publish.cjs --only-main",
+    "publish:packages": "npm run build:packages && npm run test:all && npm publish --workspaces --access public",
+    "publish:main": "npm run build:main && npm publish --access public",
+    "publish:all": "npm run publish:packages && npm run publish:main",
+    "version:patch": "npm version patch --workspaces && npm version patch",
+    "version:minor": "npm version minor --workspaces && npm version minor",
+    "version:major": "npm version major --workspaces && npm version major",
+    "prepublishOnly": "npm run build:all && npm run test:all"
+  },
+  "keywords": [
+    "typescript",
+    "enterprise",
+    "logging",
+    "cache",
+    "database",
+    "aws",
+    "s3",
+    "presigned-urls",
+    "monorepo",
+    "egenome"
+  ],
+  "dependencies": {
+    "@egenomeai-libs/aws": "^1.0.0",
+    "@egenomeai-libs/cache": "^1.0.0",
+    "@egenomeai-libs/database": "^1.0.0",
+    "@egenomeai-libs/kafka": "^1.0.0",
+    "@egenomeai-libs/logger": "^1.0.0",
+    "express": "^5.1.0",
+    "fs": "^0.0.1-security"
+  },
+  "peerDependencies": {
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@kafkajs/confluent-schema-registry": "^3.3.0",
+    "ioredis": "^5.3.0",
+    "kafkajs": "^2.2.0",
+    "knex": "^3.0.0",
+    "winston": "^3.11.0"
+  },
+  "optionalDependencies": {
+    "@aws-sdk/client-cognito-identity-provider": "^3.0.0",
+    "@aws-sdk/client-dynamodb": "^3.0.0",
+    "@aws-sdk/client-lambda": "^3.0.0",
+    "@aws-sdk/client-s3": "^3.0.0",
+    "@aws-sdk/client-sns": "^3.0.0",
+    "@aws-sdk/client-sqs": "^3.0.0",
+    "@aws-sdk/s3-request-presigner": "^3.0.0",
+    "@kafkajs/confluent-schema-registry": "^3.3.0",
+    "better-sqlite3": "^8.7.0",
+    "ioredis": "^5.3.0",
+    "kafkajs": "^2.2.0",
+    "knex": "^3.0.0",
+    "mysql2": "^3.6.0",
+    "pg": "^8.11.0",
+    "snappyjs": "^0.7.0",
+    "sqlite3": "^5.1.6",
+    "winston": "^3.11.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egenome/egenomeai-libs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/egenome/egenomeai-libs/issues"
+  },
+  "homepage": "https://github.com/egenome/egenomeai-libs#readme",
+  "devDependencies": {
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/npm": "^12.0.0",
+    "@types/express": "^5.0.3",
+    "@types/node": "^20.11.30",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "better-sqlite3": "^12.2.0",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jsdoc": "^48.2.7",
+    "eslint-plugin-unused-imports": "^3.1.0",
+    "prettier": "^3.3.3",
+    "semantic-release": "^23.0.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

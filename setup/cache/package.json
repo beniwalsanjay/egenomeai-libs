@@ -1,0 +1,27 @@
+{
+  "name": "egenomeai-libs-cache-examples",
+  "version": "1.0.0",
+  "description": "Running examples for @egenomeai-libs/cache with Redis integration",
+  "type": "module",
+  "scripts": {
+    "basic-patterns": "node examples/01-basic-patterns.js",
+    "redis-store": "node examples/02-redis-store.js",
+    "multi-tier": "node examples/03-multi-tier-cache.js",
+    "advanced-patterns": "node examples/04-advanced-patterns.js",
+    "statistics": "node examples/05-statistics-monitoring.js",
+    "demo": "node examples/06-comprehensive-demo.js",
+    "demo:full": "npm run basic-patterns && sleep 2 && npm run redis-store && sleep 1 && npm run multi-tier && sleep 1 && npm run advanced-patterns",
+    "start-redis": "docker-compose up -d",
+    "stop-redis": "docker-compose down"
+  },
+  "dependencies": {
+    "@egenomeai-libs/cache": "file:../../packages/cache",
+    "@egenomeai-libs/logger": "file:../../packages/logger"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

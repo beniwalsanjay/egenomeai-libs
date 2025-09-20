@@ -1,0 +1,74 @@
+{
+  "name": "@egenomeai-libs/logger",
+  "version": "1.0.0",
+  "description": "Enterprise-level logging utility for eGenome applications with structured logging, multiple transports, error handling, and correlation tracking",
+  "license": "MIT",
+  "author": "eGenome Team",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsup src/index.ts --dts --format esm,cjs --sourcemap",
+    "dev": "tsup src/index.ts --dts --format esm,cjs --sourcemap --watch",
+    "lint": "cd ../.. && eslint packages/logger/src --ext .ts",
+    "lint:fix": "cd ../.. && eslint packages/logger/src --ext .ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "demo": "tsx demo.ts",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "dependencies": {
+    "inversify": "^6.0.2",
+    "reflect-metadata": "^0.2.2"
+  },
+  "peerDependencies": {
+    "winston": "^3.11.0"
+  },
+  "optionalDependencies": {
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "tsup": "^8.0.2",
+    "tsx": "^4.20.5",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "logging",
+    "winston",
+    "enterprise",
+    "structured-logging",
+    "error-handling",
+    "typescript",
+    "egenome"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egenome/egenomeai-libs.git",
+    "directory": "packages/logger"
+  },
+  "bugs": {
+    "url": "https://github.com/egenome/egenomeai-libs/issues"
+  },
+  "homepage": "https://github.com/egenome/egenomeai-libs/tree/main/packages/logger#readme"
+}

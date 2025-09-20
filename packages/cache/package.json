@@ -1,0 +1,72 @@
+{
+  "name": "@egenomeai-libs/cache",
+  "version": "1.0.0",
+  "description": "Enterprise-level multi-cache system with Redis, Memory, and hybrid storage support for eGenome applications",
+  "license": "MIT",
+  "author": "eGenome Team",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsup src/index.ts --dts --format esm,cjs --sourcemap",
+    "dev": "tsup src/index.ts --dts --format esm,cjs --sourcemap --watch",
+    "lint": "cd ../.. && eslint packages/cache/src --ext .ts",
+    "lint:fix": "cd ../.. && eslint packages/cache/src --ext .ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "peerDependencies": {
+    "ioredis": "^5.3.0"
+  },
+  "dependencies": {
+    "inversify": "^6.0.2",
+    "reflect-metadata": "^0.2.2"
+  },
+  "optionalDependencies": {
+    "ioredis": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "tsup": "^8.0.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "cache",
+    "redis",
+    "memory",
+    "multi-tier",
+    "enterprise",
+    "typescript",
+    "egenome"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egenome/egenomeai-libs.git",
+    "directory": "packages/cache"
+  },
+  "bugs": {
+    "url": "https://github.com/egenome/egenomeai-libs/issues"
+  },
+  "homepage": "https://github.com/egenome/egenomeai-libs/tree/main/packages/cache#readme"
+}

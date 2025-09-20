@@ -1,0 +1,80 @@
+{
+  "name": "@egenomeai-libs/database",
+  "version": "1.0.0",
+  "description": "Enterprise-level database initialization and management with Knex query builder integration for eGenome applications",
+  "license": "MIT",
+  "author": "eGenome Team",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsup src/index.ts --dts --format esm,cjs --sourcemap",
+    "dev": "tsup src/index.ts --dts --format esm,cjs --sourcemap --watch",
+    "lint": "cd ../.. && eslint packages/database/src --ext .ts",
+    "lint:fix": "cd ../.. && eslint packages/database/src --ext .ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "peerDependencies": {
+    "knex": "^3.0.0"
+  },
+  "dependencies": {
+    "inversify": "^6.0.2",
+    "reflect-metadata": "^0.2.2"
+  },
+  "optionalDependencies": {
+    "knex": "^3.0.0",
+    "pg": "^8.11.0",
+    "mysql2": "^3.6.0",
+    "sqlite3": "^5.1.6",
+    "better-sqlite3": "^8.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/pg": "^8.10.2",
+    "tsup": "^8.0.2",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "database",
+    "knex",
+    "sql",
+    "postgres",
+    "mysql",
+    "sqlite",
+    "migration",
+    "enterprise",
+    "typescript",
+    "egenome"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/egenome/egenomeai-libs.git",
+    "directory": "packages/database"
+  },
+  "bugs": {
+    "url": "https://github.com/egenome/egenomeai-libs/issues"
+  },
+  "homepage": "https://github.com/egenome/egenomeai-libs/tree/main/packages/database#readme"
+}
